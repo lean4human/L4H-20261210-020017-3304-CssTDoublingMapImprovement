@@ -24,6 +24,30 @@
           "value": "肯定答案表明，在码长和逻辑维数相同的条件下，选择不同的加倍映射可以提高最小距离。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive dimension excludes equal codes and zero length from the existential witnesses. The admissibility formula includes zero and repeated elements, and the strict inequality excludes a tie.",
+        "correspondence": {
+          "conclusion": "The target compares the CSS distances of admissible and identity graph extensions of the same pair, with strict greater-than direction. Proposition 3 establishes that beating identity also beats coordinate permutations.",
+          "correspondence": "The English and Chinese decoded statements and assumptions agree with the target on the pair, graph, parity, distance, and strict inequality. The frozen English manuscript and Target.lean reproduce the published input exactly. The four definitions match the fixed upstream claim after namespace qualification.",
+          "definitions": "Section II.A and Theorem 1 define binary codes and CSS distance. Definition 3 defines the graph, Proposition 1 gives linearity and the triple-product parity criterion, and Proposition 2 fixes length and dimension.",
+          "hypotheses": "The pair consists of linear submodules over ZMod 2 with C₂ ≤ C₁ and strictly smaller rank of C₂. The map is linear on C₁, and the parity constraint has the full universal x,y,z ranges of Proposition 1.",
+          "reviewer": "site-review-nP2KLG4Z27xoJnl6lOLDJLyTkfeDytZcu_lEqPO5ufc",
+          "scope": "The registered mathematical question is existence of a strict distance improvement at fixed length and logical dimension. Other applications of alternative maps and the search for triorthogonal ingredient codes are additional research directions in §VI.",
+          "source_statement": "Remark 1, PDF p. 5, asks for maps giving CSS-T codes with better parameters than φ = I or a permutation. Section VI, p. 10, repeats the better-parameters question subject to Proposition 1."
+        },
+        "dependencies": "The source is arXiv:2412.08586v2, 20 June 2025, pp. 2–5 and 10. Target imports Mathlib Hamming, orthogonal bilinear forms and tactics. The proof adapter uses the fixed TrureTuring theorem at 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "domains": "Use finite binary vector spaces with n coordinates, indexed by Fin n. The graphs have disjoint sum index Fin n ⊕ Fin n. Submodules encode linear codes and all orthogonality uses the standard binary dot product.",
+        "evidence": {
+          "audit_sha256": "22325feb3b9ce30f4faaa2c92e8509dab17b4ae953de098ab45b9782ada4b0ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83e60d42d4622b3e6b66e1aca797236e64b9793845c430c798895aefc3cb4cb3"
+        },
+        "nonvacuity": "Strict rank inequality and injectivity of first projection ensure a nonempty upper-minus-lower graph set in each distance definition. The fixed theorem result proves the existence of suitable witnesses.",
+        "preparer": "site-publication-ee8a2c49e152ffad3fd7116515e2fd9acd408021",
+        "reviewer": "site-review-nP2KLG4Z27xoJnl6lOLDJLyTkfeDytZcu_lEqPO5ufc",
+        "source_sha256": "a3b2b688db6d88e599639414db1a8978f65c3fb7702e77ac8aa8588cb57137ac",
+        "target_digest": "850eee07bee696d6f30610c554911d3a42639d2c4536600c337aaee8cd35aa22"
+      },
       "source": {
         "authors": [
           "Elena Berardini",
@@ -38,7 +62,7 @@
         "revision": "ee8a2c49e152ffad3fd7116515e2fd9acd408021",
         "sha256": "a3b2b688db6d88e599639414db1a8978f65c3fb7702e77ac8aa8588cb57137ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "850eee07bee696d6f30610c554911d3a42639d2c4536600c337aaee8cd35aa22"
     }
   }

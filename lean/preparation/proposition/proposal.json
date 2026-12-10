@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist a binary CSS pair $C_2\\subseteq C_1\\subseteq\\mathbb F_2^n$ with $\\dim C_2<\\dim C_1$ and an admissible linear map $\\phi:C_1\\to\\mathbb F_2^n$",
+      "id": "binary-pair-and-map",
+      "lean_fragment": "  ∃ (n : ℕ) (C₂ C₁ : Submodule (ZMod 2) (Fin n → ZMod 2)) (h : C₂ ≤ C₁),\n    finrank (ZMod 2) C₂ < finrank (ZMod 2) C₁ ∧\n      ∃ φ : C₁ →ₗ[ZMod 2] (Fin n → ZMod 2), BerardiniCssT.admissible C₂ C₁ h φ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $C\\subseteq C_1$ and a linear map $\\psi:C_1\\to\\mathbb F_2^n$, put $C^{N_\\psi}=\\{(x,\\psi(x)):x\\in C\\}\\subseteq\\mathbb F_2^{2n}$.",
+      "id": "graph-extension",
+      "lean_fragment": "def BerardiniCssT.extension {n : ℕ} {C C₁ : Submodule (ZMod 2) (Fin n → ZMod 2)}\n    (h : C ≤ C₁) (φ : C₁ →ₗ[ZMod 2] (Fin n → ZMod 2)) :\n    Submodule (ZMod 2) (Fin n ⊕ Fin n → ZMod 2) :=\n  LinearMap.range\n    ((LinearEquiv.sumArrowLequivProdArrow (Fin n) (Fin n) (ZMod 2) (ZMod 2)).symm.toLinearMap\n      ∘ₗ (C.subtype.prod (φ ∘ₗ Submodule.inclusion h)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\phi$ is admissible if for all $x,y\\in C_1$ and $z\\in C_2$ the following holds.\n\n$$\\sum_{i=1}^n x_i y_i z_i+\\sum_{i=1}^n\\phi(x)_i\\phi(y)_i\\phi(z)_i=0\\quad\\text{in }\\mathbb F_2.$$",
+      "id": "admissibility",
+      "lean_fragment": "def BerardiniCssT.admissible {n : ℕ} (C₂ C₁ : Submodule (ZMod 2) (Fin n → ZMod 2))\n    (h : C₂ ≤ C₁) (φ : C₁ →ₗ[ZMod 2] (Fin n → ZMod 2)) : Prop :=\n  ∀ (x y : C₁) (z : C₂),\n    (∑ i, x.val i * y.val i * z.val i) +\n      (∑ i, φ x i * φ y i * φ ⟨z.val, h z.property⟩ i) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nested binary pair $B\\subseteq A$, the CSS distance $d(A,B)$ is the minimum Hamming weight in $(A\\setminus B)\\cup(B^\\perp\\setminus A^\\perp)$, with orthogonal complements taken for the standard binary dot product.",
+      "id": "css-distance",
+      "lean_fragment": "noncomputable def BerardiniCssT.cssDistance {ι : Type*} [Fintype ι]\n    (C₂ C₁ : Submodule (ZMod 2) (ι → ZMod 2)) : ℕ :=\n  sInf ({d | ∃ x, x ∈ C₁ ∧ x ∉ C₂ ∧ hammingNorm x = d} ∪\n    {d | ∃ z, z ∈ C₂.orthogonalBilin (dotProductBilin (ZMod 2) (ZMod 2)) ∧\n      z ∉ C₁.orthogonalBilin (dotProductBilin (ZMod 2) (ZMod 2)) ∧ hammingNorm z = d})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d(C_1^{N_\\phi},C_2^{N_\\phi})>d(C_1^{N_I},C_2^{N_I}).$$",
+      "id": "strict-improvement",
+      "lean_fragment": "        BerardiniCssT.cssDistance (BerardiniCssT.extension h φ) (BerardiniCssT.extension (le_refl C₁) φ) >\n          BerardiniCssT.cssDistance (BerardiniCssT.extension h C₁.subtype) (BerardiniCssT.extension (le_refl C₁) C₁.subtype)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ee8a2c49e152ffad3fd7116515e2fd9acd408021",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one nested binary linear pair of positive logical dimension and one linear map on its upper code satisfying Proposition 1, with strictly greater CSS distance than identity doubling. A positive answer is available in the fixed TrureTuring theorem result.",
+      "credit": "Elena Berardini, Reza Dastbasteh, Josu Etxezarreta Martinez, Shreyas Jain and Olatz Sanz Larrarte pose the question in arXiv:2412.08586v2, Remark 1, PDF p. 5, and repeat it in §VI, p. 10. TrureTuring proves the corresponding existence claim at revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "Remark 1 asks whether a map satisfying the CSS-T graph criterion can improve the parameters of identity or permutation doubling. Length and logical dimension are fixed for the same pair, so the distance is the parameter to improve.",
+      "statement": "Do there exist a binary CSS pair $C_2\\subseteq C_1\\subseteq\\mathbb F_2^n$ with $\\dim C_2<\\dim C_1$ and an admissible linear map $\\phi:C_1\\to\\mathbb F_2^n$ such that the graph extension for $\\phi$ has strictly larger CSS distance than the identity graph extension for the same pair?\n\n$$d(C_1^{N_\\phi},C_2^{N_\\phi})>d(C_1^{N_I},C_2^{N_I}).$$",
+      "title": "Berardini et al.’s CSS-T doubling-map question on improving the distance"
+    },
+    "zh": {
+      "contribution": "本题要求存在一对逻辑维数为正的嵌套二元线性码及定义在上层码的线性映射，满足命题 1 的奇偶判据，且其图扩张 CSS 距离严格大于同一码对的恒等图扩张距离。固定的 TrureTuring 声明 result 给出了肯定答案。",
+      "credit": "Elena Berardini、Reza Dastbasteh、Josu Etxezarreta Martinez、Shreyas Jain、Olatz Sanz Larrarte 在 arXiv:2412.08586v2 的 PDF 第 5 页评注 1 提问，并在第 10 页第 VI 节重述。TrureTuring 在提交 127a4c4469f9961df7d842b65d95551a569210a7 的固定声明中证明了相应存在命题。",
+      "motivation": "原文评注 1 询问满足 CSS-T 图扩张判据的其他映射能否比恒等或坐标置换映射得到更优参数。同一码对的图扩张码长和逻辑维数固定，因此所比较的参数为最小距离。",
+      "statement": "是否存在二元 CSS 码对 $C_2\\subseteq C_1\\subseteq\\mathbb F_2^n$，满足 $\\dim C_2<\\dim C_1$，以及可容许的线性映射 $\\phi:C_1\\to\\mathbb F_2^n$，使得同一码对经 $\\phi$ 作图扩张后的 CSS 距离严格大于经恒等映射作图扩张后的 CSS 距离？\n\n$$d(C_1^{N_\\phi},C_2^{N_\\phi})>d(C_1^{N_I},C_2^{N_I}).$$",
+      "title": "Berardini 等人的 CSS-T 加倍映射距离改进问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020017-3304-CssTDoublingMapImprovement",
+  "review_scope": {
+    "boundary_cases": "Positive dimension excludes equal codes and zero length from the existential witnesses. The admissibility formula includes zero and repeated elements, and the strict inequality excludes a tie.",
+    "correspondence": {
+      "conclusion": "The target compares the CSS distances of admissible and identity graph extensions of the same pair, with strict greater-than direction. Proposition 3 establishes that beating identity also beats coordinate permutations.",
+      "correspondence": "The English and Chinese decoded statements and assumptions agree with the target on the pair, graph, parity, distance, and strict inequality. The frozen English manuscript and Target.lean reproduce the published input exactly. The four definitions match the fixed upstream claim after namespace qualification.",
+      "definitions": "Section II.A and Theorem 1 define binary codes and CSS distance. Definition 3 defines the graph, Proposition 1 gives linearity and the triple-product parity criterion, and Proposition 2 fixes length and dimension.",
+      "hypotheses": "The pair consists of linear submodules over ZMod 2 with C₂ ≤ C₁ and strictly smaller rank of C₂. The map is linear on C₁, and the parity constraint has the full universal x,y,z ranges of Proposition 1.",
+      "reviewer": "site-review-nP2KLG4Z27xoJnl6lOLDJLyTkfeDytZcu_lEqPO5ufc",
+      "scope": "The registered mathematical question is existence of a strict distance improvement at fixed length and logical dimension. Other applications of alternative maps and the search for triorthogonal ingredient codes are additional research directions in §VI.",
+      "source_statement": "Remark 1, PDF p. 5, asks for maps giving CSS-T codes with better parameters than φ = I or a permutation. Section VI, p. 10, repeats the better-parameters question subject to Proposition 1."
+    },
+    "dependencies": "The source is arXiv:2412.08586v2, 20 June 2025, pp. 2–5 and 10. Target imports Mathlib Hamming, orthogonal bilinear forms and tactics. The proof adapter uses the fixed TrureTuring theorem at 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "domains": "Use finite binary vector spaces with n coordinates, indexed by Fin n. The graphs have disjoint sum index Fin n ⊕ Fin n. Submodules encode linear codes and all orthogonality uses the standard binary dot product.",
+    "nonvacuity": "Strict rank inequality and injectivity of first projection ensure a nonempty upper-minus-lower graph set in each distance definition. The fixed theorem result proves the existence of suitable witnesses.",
+    "preparer": "site-publication-ee8a2c49e152ffad3fd7116515e2fd9acd408021",
+    "reviewer": "site-review-nP2KLG4Z27xoJnl6lOLDJLyTkfeDytZcu_lEqPO5ufc",
+    "source_sha256": "a3b2b688db6d88e599639414db1a8978f65c3fb7702e77ac8aa8588cb57137ac",
+    "target_digest": "850eee07bee696d6f30610c554911d3a42639d2c4536600c337aaee8cd35aa22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elena Berardini",
+      "Reza Dastbasteh",
+      "Josu Etxezarreta Martinez",
+      "Shreyas Jain",
+      "Olatz Sanz Larrarte"
+    ],
+    "locator": "arXiv:2412.08586v2, PDF p. 5, Remark 1. The distance question is restated in §VI, PDF p. 10.",
+    "path": "README.md",
+    "prior_credit": "Berardini and coauthors pose the alternative-map question in Remark 1. Their Propositions 2–3 fix the length and dimension and show that permutations give the identity distance. The cited TrureTuring theorem proves strict distance improvement for some pair and admissible map.",
+    "revision": "ee8a2c49e152ffad3fd7116515e2fd9acd408021",
+    "sha256": "a3b2b688db6d88e599639414db1a8978f65c3fb7702e77ac8aa8588cb57137ac"
+  },
+  "source_digest": "a3b2b688db6d88e599639414db1a8978f65c3fb7702e77ac8aa8588cb57137ac",
+  "sources": {
+    "README.md": {
+      "sha256": "a3b2b688db6d88e599639414db1a8978f65c3fb7702e77ac8aa8588cb57137ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.InformationTheory.Hamming\nimport Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal\nimport Mathlib.Tactic\n\nopen scoped BigOperators\nopen Module\n\nnoncomputable def BerardiniCssT.cssDistance {ι : Type*} [Fintype ι]\n    (C₂ C₁ : Submodule (ZMod 2) (ι → ZMod 2)) : ℕ :=\n  sInf ({d | ∃ x, x ∈ C₁ ∧ x ∉ C₂ ∧ hammingNorm x = d} ∪\n    {d | ∃ z, z ∈ C₂.orthogonalBilin (dotProductBilin (ZMod 2) (ZMod 2)) ∧\n      z ∉ C₁.orthogonalBilin (dotProductBilin (ZMod 2) (ZMod 2)) ∧ hammingNorm z = d})\n\ndef BerardiniCssT.extension {n : ℕ} {C C₁ : Submodule (ZMod 2) (Fin n → ZMod 2)}\n    (h : C ≤ C₁) (φ : C₁ →ₗ[ZMod 2] (Fin n → ZMod 2)) :\n    Submodule (ZMod 2) (Fin n ⊕ Fin n → ZMod 2) :=\n  LinearMap.range\n    ((LinearEquiv.sumArrowLequivProdArrow (Fin n) (Fin n) (ZMod 2) (ZMod 2)).symm.toLinearMap\n      ∘ₗ (C.subtype.prod (φ ∘ₗ Submodule.inclusion h)))\n\ndef BerardiniCssT.admissible {n : ℕ} (C₂ C₁ : Submodule (ZMod 2) (Fin n → ZMod 2))\n    (h : C₂ ≤ C₁) (φ : C₁ →ₗ[ZMod 2] (Fin n → ZMod 2)) : Prop :=\n  ∀ (x y : C₁) (z : C₂),\n    (∑ i, x.val i * y.val i * z.val i) +\n      (∑ i, φ x i * φ y i * φ ⟨z.val, h z.property⟩ i) = 0\n\ndef BerardiniCssT.claim : Prop :=\n  ∃ (n : ℕ) (C₂ C₁ : Submodule (ZMod 2) (Fin n → ZMod 2)) (h : C₂ ≤ C₁),\n    finrank (ZMod 2) C₂ < finrank (ZMod 2) C₁ ∧\n      ∃ φ : C₁ →ₗ[ZMod 2] (Fin n → ZMod 2), BerardiniCssT.admissible C₂ C₁ h φ ∧\n        BerardiniCssT.cssDistance (BerardiniCssT.extension h φ) (BerardiniCssT.extension (le_refl C₁) φ) >\n          BerardiniCssT.cssDistance (BerardiniCssT.extension h C₁.subtype) (BerardiniCssT.extension (le_refl C₁) C₁.subtype)\n\ndef wishpool_target_prop : Prop := BerardiniCssT.claim\n",
+    "state": "preparing",
+    "target_digest": "850eee07bee696d6f30610c554911d3a42639d2c4536600c337aaee8cd35aa22"
+  },
+  "target_id": "proposition"
+}
