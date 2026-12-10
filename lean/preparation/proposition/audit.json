@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict finrank excludes n = 0 and equal codes because rank of a submodule of the zero space is zero and equal submodules have equal rank.",
+      "clause": "binary-pair-and-map",
+      "conclusion": "The existential binder for φ is followed by admissibility and the strict comparison, so a single pair and one map must satisfy both.",
+      "definitions": "ZMod 2 is the binary field and Fin n → ZMod 2 is the length-n space. The Submodule type expresses a binary linear code, as in §II.A.",
+      "dependencies": "Theorem 1 on PDF p. 3 and the binary linear code convention in §II.A on p. 2 identify the objects. Mathlib Submodule and finrank implement those objects.",
+      "hypotheses": "The witness h : C₂ ≤ C₁ gives the required nesting. Strict finrank inequality gives positive logical dimension, consistent with Theorem 1.",
+      "nonvacuity": "Positive difference in dimensions ensures an element of C₁ outside C₂. This is the standard positive-dimensional CSS distance setting.",
+      "quantifiers": "The question is existential in n, the nested code pair, and one linear φ on the upper code. The same n and pair occur throughout claim.",
+      "scope_and_credit": "This is the existence question in Remark 1 on PDF p. 5, by all five authors. The source is the verified arXiv v2 dated 20 June 2025.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subcode has the zero graph. For C = C₁ the inclusion is the identity on the submodule, so the same construction covers the upper graph.",
+      "clause": "graph-extension",
+      "conclusion": "LinearMap.range contains exactly these graph vectors. The first block retains x, establishing injectivity of the graph parametrization and preservation of dimension.",
+      "definitions": "C.subtype.prod (φ ∘ₗ Submodule.inclusion h) maps a vector x of C to its two blocks (x, φ(x)). The sum-arrow equivalence indexes the concatenated blocks.",
+      "dependencies": "Definition 3 on PDF p. 4 specifies the ordered pair. Proposition 2 and Theorem 1 give length 2n and equal logical dimension from these graphs.",
+      "hypotheses": "The inclusion h makes φ evaluable on each vector of C. Both the inclusion and map are linear over ZMod 2, so their graph is a linear submodule.",
+      "nonvacuity": "The graph map preserves distinct first blocks. Thus strict nesting of the input pair yields strict nesting of the two corresponding graphs.",
+      "quantifiers": "For any n, subcode C of C₁, inclusion h, and linear φ on C₁, extension constructs the graph of the restriction of that map to C.",
+      "scope_and_credit": "Definition 3 and Proposition 2 are due to Berardini and coauthors in the cited version, with graph formation for any linear map on the upper code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If any vector is zero, the corresponding triple product vanishes. Repeated vectors remain within the universal condition and impose the required parity relations.",
+      "clause": "admissibility",
+      "conclusion": "The two sums must add to zero in the binary field. Proposition 1 identifies this with the necessary and sufficient condition for the extended CSS pair to be CSS-T.",
+      "definitions": "Each product is taken coordinatewise over ZMod 2. Its sum is the parity of the Hamming weight of the binary Schur triple product, as in the proof of Proposition 1.",
+      "dependencies": "Proposition 1 on PDF p. 4 states linearity and parity and derives the displayed sum using Theorem 2. The Lean summation ranges over Fin n in each block.",
+      "hypotheses": "The map φ is linear from C₁ to the original ambient space. The expression φ ⟨z.val, h z.property⟩ evaluates that map on z using the inclusion of C₂.",
+      "nonvacuity": "Every coordinate permutation, including I, satisfies this parity equality as stated in the source after Proposition 2, so the admissibility condition is attainable.",
+      "quantifiers": "Proposition 1 quantifies over every x and y of C₁ and every z of C₂, including repeated vectors. Lean has exactly these three universal binders.",
+      "scope_and_credit": "The source attributes the CSS-T construction criterion to Proposition 1 and its proof, relying on Theorem 2 from Camps-Moreno et al. The claim uses that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The generic distance definition can be applied to equal codes, but the target only compares extended pairs of strictly positive dimension. Their weight sets are nonempty.",
+      "clause": "css-distance",
+      "conclusion": "The natural-number sInf of the union gives the minimum of the two logical-leg distances in Theorem 1. The two set differences and dot-product orthogonal complements have the prescribed order.",
+      "definitions": "The first set is the Hamming weights of A ∖ B. The second is the Hamming weights of B perpendicular ∖ A perpendicular for the standard binary dot product.",
+      "dependencies": "Theorem 1 and the X-distance and Z-distance convention on PDF p. 3 define the CSS distance. Mathlib hammingNorm and orthogonalBilin for dotProductBilin provide the indicated quantities.",
+      "hypotheses": "In each call the first Lean argument is the lower subcode and the second is the upper subcode. The relevant ambient index type is finite.",
+      "nonvacuity": "A vector in the upper graph outside the lower graph exists by strict input dimension and injective first projection. The union therefore has a genuine minimum of finite weights.",
+      "quantifiers": "Each set of weights is generated by all vectors in its specified logical quotient difference. The infimum ranges over their union, as required for the CSS minimum.",
+      "scope_and_credit": "Theorem 1 credits the CSS code formula to reference [23] of the paper. The frozen target uses the same general CSS distance for both extended pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal distance fails the strict greater-than relation. The identity map and coordinate permutations have equal distance by Proposition 3, so they cannot provide strict improvement.",
+      "clause": "strict-improvement",
+      "conclusion": "The displayed inequality is precisely cssDistance of the φ graphs greater than cssDistance of the identity graphs. Proposition 2 fixes length and dimension, and Proposition 3 equates all permutation distances.",
+      "definitions": "C₁.subtype is the inclusion of the upper code into the binary ambient space, giving x ↦ x and hence the identity graph of Equation (2).",
+      "dependencies": "Remark 1 and Proposition 3 on PDF p. 5, Proposition 2 on p. 4 and the conclusion on p. 10 identify this exact comparison. Target lines 31–32 encode it directly.",
+      "hypotheses": "The strict rank inequality and admissibility from claim apply to the candidate graph. The identity is admissible by the paragraph after Proposition 2.",
+      "nonvacuity": "Both distances come from nonempty logical weight sets for the same positive-dimensional pair. The fixed TrureTuring result explicitly inhabits the existential claim.",
+      "quantifiers": "The same existential witnesses n, C₂, C₁, h and admissible φ are used on the left, and the identity map on that very pair is used on the right.",
+      "scope_and_credit": "Remark 1 is the five authors’ original question in the cited version. The more general new-applications clause in §VI has its own research scope. TrureTuring supplies the positive formal answer to the distance question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83e60d42d4622b3e6b66e1aca797236e64b9793845c430c798895aefc3cb4cb3",
+  "repository": "lean4human/L4H-20261210-020017-3304-CssTDoublingMapImprovement",
+  "reviewer_operation": "site-review-nP2KLG4Z27xoJnl6lOLDJLyTkfeDytZcu_lEqPO5ufc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the entire frozen existential proposition: the nested binary pair and positive rank difference, the graph of the linear map, the universally quantified parity condition, both logical-leg weight sets defining CSS distance, and the strict comparison to identity. Proposition 2 fixes length and dimension and Proposition 3 identifies all coordinate-permutation distances, which accounts for the better-parameters question of Remark 1. The English and Chinese decoded formulas and assumptions match these obligations and the archived KaTeX 0.19.1 formula records. The separate §VI applications question and non-doubly-even ingredient-code research direction have no specified mathematical success criterion in this version. The exact frozen target definitions match the registered upstream statement of result.",
+  "source_digest": "a3b2b688db6d88e599639414db1a8978f65c3fb7702e77ac8aa8588cb57137ac",
+  "target_id": "proposition"
+}
