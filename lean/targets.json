@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020017-3304-CssTDoublingMapImprovement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a binary CSS pair $C_2\\subseteq C_1\\subseteq\\mathbb F_2^n$ with $\\dim C_2<\\dim C_1$ and an admissible linear map $\\phi:C_1\\to\\mathbb F_2^n$ such that the graph extension for $\\phi$ has strictly larger CSS distance than the identity graph extension for the same pair?\n\n$$d(C_1^{N_\\phi},C_2^{N_\\phi})>d(C_1^{N_I},C_2^{N_I}).$$",
+          "title": "Berardini et al.’s CSS-T doubling-map question on improving the distance",
+          "value": "A positive answer shows that the choice of doubling map can improve minimum distance at fixed block length and logical dimension."
+        },
+        "zh": {
+          "statement": "是否存在二元 CSS 码对 $C_2\\subseteq C_1\\subseteq\\mathbb F_2^n$，满足 $\\dim C_2<\\dim C_1$，以及可容许的线性映射 $\\phi:C_1\\to\\mathbb F_2^n$，使得同一码对经 $\\phi$ 作图扩张后的 CSS 距离严格大于经恒等映射作图扩张后的 CSS 距离？\n\n$$d(C_1^{N_\\phi},C_2^{N_\\phi})>d(C_1^{N_I},C_2^{N_I}).$$",
+          "title": "Berardini 等人的 CSS-T 加倍映射距离改进问题",
+          "value": "肯定答案表明，在码长和逻辑维数相同的条件下，选择不同的加倍映射可以提高最小距离。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elena Berardini",
+          "Reza Dastbasteh",
+          "Josu Etxezarreta Martinez",
+          "Shreyas Jain",
+          "Olatz Sanz Larrarte"
+        ],
+        "locator": "arXiv:2412.08586v2, PDF p. 5, Remark 1. The distance question is restated in §VI, PDF p. 10.",
+        "path": "README.md",
+        "prior_credit": "Berardini and coauthors pose the alternative-map question in Remark 1. Their Propositions 2–3 fix the length and dimension and show that permutations give the identity distance. The cited TrureTuring theorem proves strict distance improvement for some pair and admissible map.",
+        "revision": "ee8a2c49e152ffad3fd7116515e2fd9acd408021",
+        "sha256": "a3b2b688db6d88e599639414db1a8978f65c3fb7702e77ac8aa8588cb57137ac"
+      },
+      "state": "preparing",
+      "target_digest": "850eee07bee696d6f30610c554911d3a42639d2c4536600c337aaee8cd35aa22"
+    }
+  }
 }
